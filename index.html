@@ -263,6 +263,23 @@
                     </div>
                 </div>
 
+                <!-- 解答する言語 -->
+                <div>
+                    <div class="block text-sm font-bold text-slate-700 mb-2">
+                        <span id="lang-step-label">3</span>. 解答する言語
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-xl items-center">
+                        <button type="button" onclick="setAnswerLang('en')" id="answer-lang-en" class="answer-lang-btn h-full py-2.5 px-2 rounded-lg transition">
+                            <span class="block text-sm font-bold">英語を答える</span>
+                            <span class="block text-[11px] font-medium mt-0.5">出題は日本語</span>
+                        </button>
+                        <button type="button" onclick="setAnswerLang('ja')" id="answer-lang-ja" class="answer-lang-btn h-full py-2.5 px-2 rounded-lg transition">
+                            <span class="block text-sm font-bold">日本語を答える</span>
+                            <span class="block text-[11px] font-medium mt-0.5">出題は英語</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- 対象問題数プレビュー -->
                 <div class="bg-systan-50/80 border border-systan-100 rounded-xl px-4 py-2.5 flex items-center justify-between text-sm">
                     <span class="text-slate-700 font-medium">
@@ -279,7 +296,7 @@
                                 <i class="fa-solid fa-layer-group"></i> スピード暗記
                             </div>
                             <div class="text-xl font-extrabold tracking-tight">カードで覚える</div>
-                            <div class="text-xs text-systan-100 mt-1">日本語を見て意味・フレーズを想起</div>
+                            <div id="card-btn-desc" class="text-xs text-systan-100 mt-1">日本語を見て意味・フレーズを想起</div>
                         </div>
                         <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-1 transition">
                             <i class="fa-solid fa-arrow-right text-lg"></i>
@@ -289,7 +306,7 @@
                     <button onclick="startStudy('write')" class="group relative flex items-center justify-between p-5 rounded-2xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white shadow-md shadow-slate-800/15 transition text-left">
                         <div>
                             <div class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 text-amber-300 px-2.5 py-0.5 rounded-full mb-1.5">
-                                <i class="fa-solid fa-keyboard"></i> 完全一致判定
+                                <i class="fa-solid fa-keyboard"></i> <span id="write-btn-tag">完全一致判定</span>
                             </div>
                             <div class="text-xl font-extrabold tracking-tight">書いて覚える</div>
                             <div id="write-btn-desc" class="text-xs text-slate-300 mt-1">スペル・記号・大文字小文字まで厳密チェック</div>
@@ -305,7 +322,7 @@
                                 <i class="fa-solid fa-list-ol"></i> 4択問題
                             </div>
                             <div class="text-xl font-extrabold tracking-tight">クイズで覚える</div>
-                            <div class="text-xs text-emerald-100 mt-1">日本語に合う英語を4つから選ぶ</div>
+                            <div id="quiz-btn-desc" class="text-xs text-emerald-100 mt-1">日本語に合う英語を4つから選ぶ</div>
                         </div>
                         <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-1 transition">
                             <i class="fa-solid fa-circle-question text-lg"></i>
@@ -376,6 +393,9 @@
                         <p id="card-jp-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
                             彼女の助言に従う
                         </p>
+                        <button type="button" onclick="speakCurrentPhrase()" class="prompt-speak hidden mt-3 px-3 py-1.5 rounded-full text-xs font-bold text-systan-600 hover:text-systan-700 bg-systan-50 hover:bg-systan-100 transition">
+                            <i class="fa-solid fa-volume-high mr-1"></i>音声を聞く
+                        </button>
                     </div>
                 </div>
 
@@ -386,7 +406,7 @@
                         <span><i class="fa-solid fa-xmark text-rose-500 mr-1.5"></i>知らない</span>
                     </button>
                     <button onclick="handleCardStepA(true)" class="py-4 px-4 rounded-2xl bg-systan-500 hover:bg-systan-600 active:scale-[0.98] text-white font-extrabold text-base sm:text-lg shadow-md shadow-systan-500/20 transition flex flex-col items-center justify-center gap-1">
-                        <span class="text-xs font-bold text-systan-100">フレーズが浮かんだ</span>
+                        <span id="card-known-caption" class="text-xs font-bold text-systan-100">フレーズが浮かんだ</span>
                         <span><i class="fa-solid fa-check mr-1.5"></i>知ってる</span>
                     </button>
                 </div>
@@ -466,6 +486,9 @@
                         <p id="write-jp-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
                             彼女の助言に従う
                         </p>
+                        <button type="button" onclick="speakCurrentPhrase()" class="prompt-speak hidden mt-3 px-3 py-1.5 rounded-full text-xs font-bold text-systan-600 hover:text-systan-700 bg-systan-50 hover:bg-systan-100 transition">
+                            <i class="fa-solid fa-volume-high mr-1"></i>音声を聞く
+                        </button>
                     </div>
                 </div>
 
@@ -493,7 +516,7 @@
                             <i class="fa-solid fa-check"></i>
                         </div>
                         <div class="flex-1">
-                            <div class="text-base sm:text-lg font-extrabold text-emerald-800">正解！完全一致です</div>
+                            <div class="text-base sm:text-lg font-extrabold text-emerald-800" id="write-correct-title">正解！完全一致です</div>
                             <p id="write-correct-en-display" class="whitespace-pre-line text-sm sm:text-base font-bold text-emerald-700 mt-0.5"></p>
                         </div>
                         <button onclick="speakCurrentPhrase()" class="p-2.5 rounded-xl bg-white text-emerald-600 hover:bg-emerald-100 border border-emerald-200 transition" title="音声を聞く">
@@ -508,7 +531,7 @@
                                 <div class="w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0 text-sm">
                                     <i class="fa-solid fa-xmark"></i>
                                 </div>
-                                <span class="text-base sm:text-lg font-extrabold text-rose-800">不正解（完全一致しませんでした）</span>
+                                <span id="write-incorrect-title" class="text-base sm:text-lg font-extrabold text-rose-800">不正解（完全一致しませんでした）</span>
                             </div>
                             <button onclick="speakCurrentPhrase()" class="px-3 py-1.5 rounded-lg bg-white text-rose-600 hover:bg-rose-100 border border-rose-200 text-xs font-bold transition">
                                 <i class="fa-solid fa-volume-high mr-1"></i>音声
@@ -517,7 +540,7 @@
 
                         <div class="bg-white rounded-xl p-3.5 border border-rose-200/80 space-y-2.5 text-sm sm:text-base">
                             <div>
-                                <div class="text-xs font-bold text-slate-400 mb-0.5">あなたの入力（赤背景が不一致箇所）：</div>
+                                <div class="text-xs font-bold text-slate-400 mb-0.5"><span id="write-user-title">あなたの入力（赤背景が不一致箇所）</span>：</div>
                                 <div id="write-diff-user" class="whitespace-pre-wrap font-mono font-bold text-slate-800 break-all bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200"></div>
                             </div>
                             <div>
@@ -526,6 +549,11 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- 日本語解答用: 表現がちがっても意味が合っていれば正解に直せる -->
+                    <button type="button" id="btn-write-override" onclick="overrideWriteAsCorrect()" class="hidden w-full py-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] text-emerald-800 font-extrabold text-sm sm:text-base transition">
+                        <i class="fa-solid fa-circle-check mr-1"></i>意味は合っていた（正解にする）
+                    </button>
 
                     <button id="btn-write-next" onclick="nextWriteQuestion()" class="w-full py-4 rounded-2xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-md transition">
                         次の問題へ <span class="text-xs font-normal opacity-75 ml-1">(Enter)</span> <i class="fa-solid fa-arrow-right ml-1.5"></i>
@@ -566,6 +594,9 @@
                     </div>
                     <div class="jp-phrase-box rounded-2xl p-5 sm:p-7 text-center">
                         <p id="quiz-jp-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug"></p>
+                        <button type="button" onclick="speakCurrentPhrase()" class="prompt-speak hidden mt-3 px-3 py-1.5 rounded-full text-xs font-bold text-systan-600 hover:text-systan-700 bg-systan-50 hover:bg-systan-100 transition">
+                            <i class="fa-solid fa-volume-high mr-1"></i>音声を聞く
+                        </button>
                     </div>
                 </div>
 
@@ -3091,6 +3122,7 @@
             word: { start: 1, end: WORD_DATA.length }
         };
         let selectedOrderMode = "sequential"; // 'sequential' | 'random' | 'weak'
+        let selectedAnswerLang = "en"; // 'en': 日本語→英語を答える | 'ja': 英語→日本語を答える
         let listFilterStatus = "all"; // 'all' | 'mastered' | 'review' | 'unlearned'
 
         // 学習セッション状態
@@ -3103,7 +3135,8 @@
             cardStepAKnown: false,
             writeChecked: false,
             quizOptions: [], // 4択の選択肢（item の配列）
-            quizChecked: false
+            quizChecked: false,
+            answerLang: "en"
         };
 
         /**
@@ -3192,6 +3225,7 @@
             }).join("");
             list.forEach(syncRangeDropdownValues);
             document.getElementById("order-step-label").textContent = String(list.length + 1);
+            document.getElementById("lang-step-label").textContent = String(list.length + 2);
         }
 
         function syncRangeDropdownValues(c) {
@@ -3264,14 +3298,48 @@
             appMode = mode;
             const badge = document.getElementById("mode-badge");
             badge.textContent = mode === "word" ? "シス単・単語のみ" : mode === "vocab" ? "シス単・ミニマルフレーズ" : mode === "sent" ? "暗唱例文" : "シス単＋暗唱例文";
-            document.getElementById("write-btn-desc").textContent = mode === "word"
-                ? "英単語のスペルを正確に入力（大文字小文字は区別しない）"
-                : mode === "vocab"
-                ? "スペル・記号・大文字小文字まで厳密チェック"
-                : "完全一致（( )内は省略可・別解もOK）";
+            updateAnswerLangUI();
             closeVocabKind();
             renderRangePanels();
             switchView("view-home");
+        }
+
+        // 「英語を答える」「日本語を答える」の切り替え
+        function setAnswerLang(lang) {
+            selectedAnswerLang = lang;
+            updateAnswerLangUI();
+        }
+
+        function updateAnswerLangUI() {
+            const ja = selectedAnswerLang === "ja";
+            ["en", "ja"].forEach(lang => {
+                const btn = document.getElementById(`answer-lang-${lang}`);
+                const on = lang === selectedAnswerLang;
+                btn.setAttribute("aria-pressed", String(on));
+                ["bg-white", "text-systan-600", "shadow-sm"].forEach(c => btn.classList.toggle(c, on));
+                btn.classList.toggle("text-slate-600", !on);
+            });
+            document.getElementById("card-btn-desc").textContent = ja ? "英語を見て日本語の意味を想起" : "日本語を見て意味・フレーズを想起";
+            document.getElementById("quiz-btn-desc").textContent = ja ? "英語に合う日本語を4つから選ぶ" : "日本語に合う英語を4つから選ぶ";
+            document.getElementById("write-btn-tag").textContent = ja ? "日本語で入力" : "完全一致判定";
+            document.getElementById("write-btn-desc").textContent = ja
+                ? "日本語の意味を入力（表現の違いは自分で正解にできる）"
+                : appMode === "word"
+                ? "英単語のスペルを正確に入力（大文字小文字は区別しない）"
+                : appMode === "vocab"
+                ? "スペル・記号・大文字小文字まで厳密チェック"
+                : "完全一致（( )内は省略可・別解もOK）";
+        }
+
+        // 出題文（英語 or 日本語）を問題カードに表示する。カード・書き取り・クイズ共通
+        function renderPrompt(elementId, item) {
+            const ja = sessionState.answerLang === "ja";
+            const el = document.getElementById(elementId);
+            const small = item.kind === "sent" || (!ja && item.kind === "word" && item.jp.length > 12);
+            el.className = (small ? "text-lg sm:text-2xl leading-relaxed" : "text-2xl sm:text-3xl leading-snug") + " whitespace-pre-line break-words font-extrabold text-slate-900 tracking-tight";
+            if (ja) el.innerHTML = highlightPhraseHtml(item.en, item.highlightWord, true);
+            else el.textContent = item.jp;
+            el.parentElement.querySelector(".prompt-speak").classList.toggle("hidden", !ja);
         }
 
         function openVocabKind() {
@@ -3533,7 +3601,9 @@
                 cardStepAKnown: false,
                 writeChecked: false,
                 quizOptions: [],
-                quizChecked: false
+                quizChecked: false,
+                // 復習時は、直前の学習と同じ言語で出題する
+                answerLang: customItems ? sessionState.answerLang : selectedAnswerLang
             };
 
             if (mode === "card") {
@@ -3558,17 +3628,17 @@
 
             const isSent = item.kind === "sent";
             const isWord = item.kind === "word";
+            const ja = sessionState.answerLang === "ja";
             document.getElementById("card-kind-label").textContent = isSent ? "例文 " : "";
             document.getElementById("card-word-id").textContent = item.id;
-            document.getElementById("card-step-a-label").textContent = isWord ? "意味に対応する英単語を思い浮かべよう" : "日本語フレーズに対応する英語を思い浮かべよう";
-            const jpCard = document.getElementById("card-jp-text");
-            jpCard.className = ((isSent || (isWord && item.jp.length > 12)) ? "text-xl sm:text-2xl leading-relaxed" : "text-2xl sm:text-3xl leading-snug") + " font-extrabold text-slate-900 tracking-tight";
+            document.getElementById("card-step-a-label").textContent = ja ? "英語に対応する日本語の意味を思い浮かべよう" : isWord ? "意味に対応する英単語を思い浮かべよう" : "日本語フレーズに対応する英語を思い浮かべよう";
             document.getElementById("card-progress-current").textContent = currentNum;
             document.getElementById("card-progress-total").textContent = total;
             document.getElementById("card-progress-bar").style.width = `${(currentNum / total) * 100}%`;
 
-            // 日本語フレーズを表示
-            document.getElementById("card-jp-text").textContent = item.jp;
+            // 問題文を表示
+            renderPrompt("card-jp-text", item);
+            document.getElementById("card-known-caption").textContent = ja ? "意味が浮かんだ" : "フレーズが浮かんだ";
 
             // ステップA状態にリセット
             document.getElementById("card-step-a-controls").classList.remove("hidden");
@@ -3589,7 +3659,12 @@
             document.getElementById("card-headword").textContent = isSentCard ? `暗唱例文 No. ${item.id}` : item.word;
             const enCard = document.getElementById("card-en-text");
             enCard.className = "whitespace-pre-line " + (isSentCard ? "text-xl sm:text-2xl leading-relaxed" : item.kind === "word" ? "text-3xl sm:text-4xl leading-relaxed" : "text-2xl sm:text-3xl leading-relaxed") + " font-extrabold text-slate-900 tracking-tight";
-            enCard.innerHTML = highlightPhraseHtml(item.en, item.highlightWord, true);
+            if (sessionState.answerLang === "ja") {
+                enCard.className = "whitespace-pre-line font-extrabold text-slate-900 tracking-tight leading-relaxed " + ((isSentCard || item.jp.length > 12) ? "text-lg sm:text-2xl" : "text-2xl sm:text-3xl");
+                enCard.textContent = item.jp;
+            } else {
+                enCard.innerHTML = highlightPhraseHtml(item.en, item.highlightWord, true);
+            }
 
             // UI切り替え
             document.getElementById("card-step-a-controls").classList.add("hidden");
@@ -3638,29 +3713,35 @@
 
             const isSentW = item.kind === "sent";
             const isWordW = item.kind === "word";
+            const ja = sessionState.answerLang === "ja";
             document.getElementById("write-kind-label").textContent = isSentW ? "例文 " : "";
-            document.getElementById("write-step-label").textContent = isWordW ? "意味に対応する英単語を入力してください" : "完全一致で英文を入力してください";
-            document.getElementById("write-input-label").textContent = isWordW ? "英単語を入力（Enterで判定 / 次へ）：" : "英語ミニマル・フレーズを入力（Enterで判定 / 次へ）：";
-            document.getElementById("write-input").placeholder = isWordW ? "例: follow" : "例: follow her advice";
+            document.getElementById("write-step-label").textContent = ja ? "英語の意味を日本語で入力してください" : isWordW ? "意味に対応する英単語を入力してください" : "完全一致で英文を入力してください";
+            document.getElementById("write-input-label").textContent = ja ? "日本語を入力（Enterで判定 / 次へ）：" : isWordW ? "英単語を入力（Enterで判定 / 次へ）：" : "英語ミニマル・フレーズを入力（Enterで判定 / 次へ）：";
+            document.getElementById("write-input").placeholder = ja ? (isWordW ? "例: 考慮する" : "例: 黙ったままでいる") : isWordW ? "例: follow" : "例: follow her advice";
             const hintEl = document.getElementById("write-hint");
-            if (isWordW) {
+            if (isWordW && ja) {
+                hintEl.textContent = "意味が複数ある単語は、どれか1つ書けば正解です";
+                hintEl.classList.remove("hidden");
+            } else if (isWordW) {
                 hintEl.textContent = `ヒント: ${item.word.length}文字 ／ 頭文字「${item.word[0]}」`;
                 hintEl.classList.remove("hidden");
             } else {
                 hintEl.classList.add("hidden");
             }
             document.getElementById("write-word-id").textContent = item.id;
-            document.getElementById("write-strict-note").textContent = appMode === "word"
+            document.getElementById("write-strict-note").textContent = ja
+                ? "※句読点・記号の違いは無視"
+                : appMode === "word"
                 ? "※スペルを正確に（大文字・小文字は区別しません）"
                 : appMode === "vocab"
                 ? "※大文字・小文字・記号も厳密判定"
                 : "※完全一致（( )内は省略可・別解もOK）";
-            document.getElementById("write-jp-text").className = ((isSentW || (isWordW && item.jp.length > 12)) ? "text-xl sm:text-2xl leading-relaxed" : "text-2xl sm:text-3xl leading-snug") + " font-extrabold text-slate-900 tracking-tight";
             document.getElementById("write-progress-current").textContent = currentNum;
             document.getElementById("write-progress-total").textContent = total;
             document.getElementById("write-progress-bar").style.width = `${(currentNum / total) * 100}%`;
 
-            document.getElementById("write-jp-text").textContent = item.jp;
+            renderPrompt("write-jp-text", item);
+            document.getElementById("btn-write-override").classList.add("hidden");
 
             const inputEl = document.getElementById("write-input");
             inputEl.value = "";
@@ -3697,12 +3778,14 @@
             const lenient = appMode !== "vocab" && !isWordItem;
             const userNorm = normalizeAnswer(userTrimmed);
             const variants = lenient ? getVariants(item) : [];
-            const isExactMatch = isWordItem
+            const ja = sessionState.answerLang === "ja";
+            const isExactMatch = ja ? isJapaneseAnswerCorrect(item, userTrimmed) : isWordItem
                 ? (userTrimmed.replace(/\s+/g, " ").toLowerCase() === expected.toLowerCase())
                 : lenient ? variants.indexOf(userNorm) >= 0 : (userTrimmed === expected);
             const diffTarget = lenient ? closestVariant(userNorm, variants) : expected;
 
-            // 学習履歴を更新（2回連続正解で習得済み）
+            // 学習履歴を更新（2回連続正解で習得済み）。「正解にする」で戻せるよう直前の記録を控えておく
+            sessionState.writePrevRecord = progressMap[item.key];
             recordStudyResult(item.key, isExactMatch);
             enqueueReviewIfNeeded(item, isExactMatch);
 
@@ -3720,7 +3803,7 @@
             if (isExactMatch) {
                 inputEl.classList.add("border-emerald-400", "bg-emerald-50/40");
                 document.getElementById("write-result-correct").classList.remove("hidden");
-                document.getElementById("write-correct-en-display").innerHTML = highlightPhraseHtml(expected, item.highlightWord, false);
+                showWriteCorrectBanner(item, "正解！" + (ja ? "" : "完全一致です"));
             } else {
                 inputEl.classList.add("border-rose-400", "bg-rose-50/40");
                 document.getElementById("write-result-incorrect").classList.remove("hidden");
@@ -3731,7 +3814,115 @@
                 document.getElementById("write-headword-label").textContent = isSentF ? `暗唱例文 No. ${item.id}` : item.word;
                 document.getElementById("write-diff-user").innerHTML = buildCharDiffHtml(lenient ? userNorm : userTrimmed, diffTarget);
                 document.getElementById("write-diff-expected").innerHTML = highlightPhraseHtml(expected, item.highlightWord, false);
+                document.getElementById("write-incorrect-title").textContent = ja ? "登録されている訳と一致しませんでした" : "不正解（完全一致しませんでした）";
+                document.getElementById("write-user-title").textContent = ja ? "あなたの入力" : "あなたの入力（赤背景が不一致箇所）";
+                if (ja) {
+                    document.getElementById("write-expected-title").textContent = "正解の日本語";
+                    document.getElementById("write-diff-user").textContent = userTrimmed;
+                    document.getElementById("write-diff-expected").textContent = item.jp;
+                    document.getElementById("btn-write-override").classList.remove("hidden");
+                }
             }
+        }
+
+        function showWriteCorrectBanner(item, title) {
+            document.getElementById("write-result-correct").classList.remove("hidden");
+            document.getElementById("write-correct-title").textContent = title;
+            const el = document.getElementById("write-correct-en-display");
+            if (sessionState.answerLang === "ja") el.textContent = item.jp;
+            else el.innerHTML = highlightPhraseHtml(item.en, item.highlightWord, false);
+        }
+
+        // 日本語解答で「意味は合っていた」を選んだとき、不正解の記録を取り消して正解として記録し直す
+        function overrideWriteAsCorrect() {
+            const last = sessionState.results[sessionState.results.length - 1];
+            if (!sessionState.active || !sessionState.writeChecked || sessionState.answerLang !== "ja" || !last || last.isCorrect) return;
+            const item = last.item;
+
+            if (sessionState.writePrevRecord === undefined) delete progressMap[item.key];
+            else progressMap[item.key] = sessionState.writePrevRecord;
+            recordStudyResult(item.key, true);
+            last.isCorrect = true;
+
+            // 再出題キューに入れた分も取り消す
+            if (!item._isRequeue) {
+                const idx = sessionState.queue.findIndex((q, i) => i > sessionState.currentIndex && q._isRequeue && q.key === item.key);
+                if (idx >= 0) sessionState.queue.splice(idx, 1);
+            }
+
+            const inputEl = document.getElementById("write-input");
+            inputEl.classList.remove("border-rose-400", "bg-rose-50/40");
+            inputEl.classList.add("border-emerald-400", "bg-emerald-50/40");
+            document.getElementById("write-result-incorrect").classList.add("hidden");
+            document.getElementById("btn-write-override").classList.add("hidden");
+            showWriteCorrectBanner(item, "正解にしました");
+        }
+
+        // 日本語の比較用に、句読点・記号・空白・全角半角の違いをなくす
+        function normalizeJa(str) {
+            return str.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}%]/gu, "");
+        }
+
+        // ( )〈 〉の中身を「書いた形」と「省いた形」の両方に展開する
+        function expandJaOptional(str) {
+            const m = str.match(/[(〈<]([^()〈〉<>]*)[)〉>]/);
+            if (!m) return [str];
+            const before = str.slice(0, m.index), after = str.slice(m.index + m[0].length);
+            // 先頭の「(人)を」「〈感情〉を」は「~を」と同じ扱い
+            return expandJaOptional(before + m[1] + after)
+                .concat(expandJaOptional((before === "" ? "~" : before) + after));
+        }
+
+        // 1つの語義から、正解とみなす書き方の一覧を作る（「~を」「Aに」などは省略可）
+        function jaGlossForms(gloss) {
+            const forms = new Set();
+            // 「研究[調査]する」→「研究する」「調査する」
+            const alts = [gloss.replace(/\[[^\]]*\]/g, "")];
+            const br = gloss.match(/^(.*?)\[([^\]]*)\](.*)$/);
+            if (br) alts.push(br[1].slice(0, Math.max(0, br[1].length - br[2].length)) + br[2] + br[3].replace(/\[[^\]]*\]/g, ""));
+            alts.forEach(alt => expandJaOptional(alt).forEach(t => {
+                forms.add(normalizeJa(t));
+                forms.add(normalizeJa(t.replace(/^(?:[~〜～ABV]+[をにがのとへで]*)+/, "")));
+            }));
+            forms.delete("");
+            return forms;
+        }
+
+        // 単語の意味を語義ごとに分解し、正解とみなす書き方をまとめて返す
+        function getWordForms(item) {
+            if (item.jaForms) return item.jaForms;
+            let t = item.jp;
+            // 「(+ to V)」「(= wake)」など英語の注記を消す（内側のかっこから順に）
+            for (let prev = null; prev !== t;) {
+                prev = t;
+                t = t.replace(/\([^()]*[A-Za-z+=⇔][^()]*\)/g, "");
+            }
+            const forms = new Set();
+            // かっこの外にある区切りだけで分ける
+            t.replace(/[①-⑳]/g, ";").split(/[;,、；，…\s]+(?![^(〈<]*[)〉>])/).forEach(part => {
+                // 先頭の品詞記号（名・動・形など）を外す。「名声」「動機」などの単語はそのまま
+                const gloss = part.trim().replace(/^(?:形名|前接|名(?!声(?!援)|高い)|動(?!か|き|物|機(?!能))|形(?!式|の)|副|接(?!近|客)|助$|前(?!進|任|提|途|向|の))/, "");
+                jaGlossForms(gloss).forEach(f => forms.add(f));
+            });
+            item.jaForms = forms;
+            return forms;
+        }
+
+        function isJapaneseAnswerCorrect(item, input) {
+            const whole = normalizeJa(input);
+            if (!whole) return false;
+            if (whole === normalizeJa(item.jp)) return true;
+            if (item.kind === "word") {
+                const forms = getWordForms(item);
+                const ok = (t) => [...jaGlossForms(t)].some(f => forms.has(f));
+                if (ok(input)) return true;
+                // 複数の意味を書いた場合は、すべて合っていれば正解
+                const parts = input.normalize("NFKC").split(/[;,、・\/\s]+/).filter(p => normalizeJa(p));
+                return parts.length > 1 && parts.every(ok);
+            }
+            // フレーズ・例文: ( )内は省略可、[ ]内の注記は無視
+            return expandJaOptional(item.jp.replace(/（/g, "(").replace(/）/g, ")").replace(/\[[^\]]*\]/g, ""))
+                .some(t => normalizeJa(t) === whole);
         }
 
         function nextWriteQuestion() {
@@ -3792,22 +3983,14 @@
         /**
          * 「クイズで覚える」モードロジック（4択）
          */
-        // 単語の意味を語義ごとに分解（同じ意味の単語が不正解の選択肢に並ぶのを防ぐため）
-        function getGlosses(item) {
-            return item.jp
-                .replace(/\([^)]*\)/g, "")
-                .split(/[;,、；，①-⑳\s]+/)
-                .map(t => t.replace(/^[名動形副前接]/, "").replace(/^[~〜～][をにがのとへで]?/, "").trim())
-                .filter(t => t.length >= 2);
-        }
-
         // 不正解の選択肢を、正解と同じ教材（シス単ならシス単全体、暗唱例文なら暗唱例文全体）からランダムに選ぶ
         function pickQuizDistractors(item, count) {
             const norm = (t) => t.trim().toLowerCase();
             const pool = CORPORA[item.kind].items;
             const isWord = item.kind === "word";
-            const answerGlosses = isWord ? new Set(getGlosses(item)) : null;
+            const answerGlosses = isWord ? getWordForms(item) : null;
             const usedEn = new Set([norm(item.en)]);
+            const usedJp = new Set([item.jp]);
             const usedIdx = new Set();
             const picked = [];
             while (picked.length < count && usedIdx.size < pool.length) {
@@ -3816,9 +3999,10 @@
                 usedIdx.add(idx);
                 const cand = pool[idx];
                 // 正解そのもの・同じ英語・同じ日本語訳は、正解が2つになるため除外
-                if (cand.id === item.id || usedEn.has(norm(cand.en)) || cand.jp === item.jp) continue;
-                if (isWord && getGlosses(cand).some(g => answerGlosses.has(g))) continue;
+                if (cand.id === item.id || usedEn.has(norm(cand.en)) || usedJp.has(cand.jp)) continue;
+                if (isWord && [...getWordForms(cand)].some(g => answerGlosses.has(g))) continue;
                 usedEn.add(norm(cand.en));
+                usedJp.add(cand.jp);
                 picked.push(cand);
             }
             return picked;
@@ -3831,24 +4015,23 @@
             const isSent = item.kind === "sent";
             const isWord = item.kind === "word";
 
+            const ja = sessionState.answerLang === "ja";
             sessionState.quizChecked = false;
             sessionState.quizOptions = shuffleArray([item].concat(pickQuizDistractors(item, 3)));
 
             document.getElementById("quiz-kind-label").textContent = isSent ? "例文 " : "";
             document.getElementById("quiz-word-id").textContent = item.id;
-            document.getElementById("quiz-step-label").textContent = isWord ? "意味に合う英単語を選んでください" : isSent ? "日本語に合う英文を選んでください" : "日本語に合う英語フレーズを選んでください";
+            document.getElementById("quiz-step-label").textContent = ja ? "英語に合う日本語を選んでください" : isWord ? "意味に合う英単語を選んでください" : isSent ? "日本語に合う英文を選んでください" : "日本語に合う英語フレーズを選んでください";
             document.getElementById("quiz-progress-current").textContent = currentNum;
             document.getElementById("quiz-progress-total").textContent = total;
             document.getElementById("quiz-progress-bar").style.width = `${(currentNum / total) * 100}%`;
 
-            const jpEl = document.getElementById("quiz-jp-text");
-            jpEl.className = ((isSent || (isWord && item.jp.length > 12)) ? "text-lg sm:text-2xl leading-relaxed" : "text-2xl sm:text-3xl leading-snug") + " font-extrabold text-slate-900 tracking-tight";
-            jpEl.textContent = item.jp;
+            renderPrompt("quiz-jp-text", item);
 
             document.getElementById("quiz-options").innerHTML = sessionState.quizOptions.map((opt, i) => `
                 <button type="button" onclick="answerQuiz(${i})" class="quiz-option w-full flex items-center gap-3 text-left px-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-systan-400 hover:bg-systan-50 active:scale-[0.99] transition">
                     <span class="quiz-option-mark w-7 h-7 rounded-full bg-slate-100 text-slate-600 text-sm font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
-                    <span class="min-w-0 break-words whitespace-pre-line ${isSent ? "text-sm sm:text-base" : "text-base sm:text-lg"} font-bold text-slate-900">${escapeHtml(opt.en)}</span>
+                    <span class="min-w-0 break-words whitespace-pre-line ${(isSent || (ja && isWord)) ? "text-sm sm:text-base" : "text-base sm:text-lg"} font-bold text-slate-900">${escapeHtml(ja ? opt.jp : opt.en)}</span>
                 </button>
             `).join("");
             document.getElementById("quiz-feedback-area").classList.add("hidden");
@@ -3868,7 +4051,7 @@
             sessionState.results.push({
                 item: item,
                 isCorrect: isCorrect,
-                userInput: chosen.en,
+                userInput: sessionState.answerLang === "ja" ? chosen.jp : chosen.en,
                 isRequeue: Boolean(item._isRequeue)
             });
 
@@ -3922,8 +4105,9 @@
             const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
             const missedResults = firstAttemptResults.filter(r => !r.isCorrect);
 
+            const modeName = { card: "カードで覚える", write: "書いて覚える", quiz: "クイズで覚える" }[sessionState.mode];
             document.getElementById("result-mode-subtitle").textContent =
-                sessionState.mode === "card" ? "「カードで覚える」モードの学習結果" : sessionState.mode === "quiz" ? "「クイズで覚える」モード（4択）の学習結果" : ((appMode === "vocab" || appMode === "word") ? "「書いて覚える」モード（完全一致判定）の学習結果" : "「書いて覚える」モード（完全一致・( )省略可・別解OK）の学習結果");
+                `「${modeName}」（${sessionState.answerLang === "ja" ? "日本語" : "英語"}を答える）の学習結果`;
 
             document.getElementById("res-total").textContent = total;
             document.getElementById("res-correct").textContent = correctCount;
@@ -4036,7 +4220,11 @@
                     }
                     return;
                 }
+                // 日本語入力の変換確定のEnterでは判定しない
+                if (e.isComposing || e.keyCode === 229) return;
                 if (e.key === "Enter") {
+                    // 「正解にする」ボタンを選んでいるときは、そのボタンを押す操作を優先
+                    if (e.target && e.target.id === "btn-write-override") return;
                     const writeView = document.getElementById("view-write");
                     if (!writeView.classList.contains("hidden") && sessionState.active) {
                         e.preventDefault();
@@ -4111,6 +4299,7 @@
             stepEndRange,
             applyRangePreset,
             setOrderMode,
+            setAnswerLang,
             startStudy,
             setListFilter,
             renderWordList,
@@ -4120,6 +4309,7 @@
             finalizeCardAnswer,
             checkWriteAnswer,
             nextWriteQuestion,
+            overrideWriteAsCorrect,
             answerQuiz,
             nextQuizQuestion,
             retryMissedQuestions,
